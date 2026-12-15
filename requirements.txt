@@ -1,0 +1,5 @@
+# Core system: Python 3.10+ standard library only - nothing to install.
+# Optional:
+# anthropic      # real Claude LLM layer for the Regime agent (set ANTHROPIC_API_KEY)
+# MetaTrader5    # live/demo trading via an MT5 terminal (Windows only)
+# pytest         # run the test-suite
