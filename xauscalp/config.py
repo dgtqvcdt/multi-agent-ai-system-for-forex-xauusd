@@ -7,7 +7,7 @@ import time
 
 DEFAULT = {
     "version": 1,
-    "note": "factory default",
+    "note": "tuned default (orb sl1.5/tp2.0, sweep tp1.4, BE 1.0R)",
     "symbol": "XAUUSD",
     "contract_oz": 100,                    # 1 lot = 100 oz -> $1 move = $100/lot
     "account": {"equity": 10000.0, "commission_per_lot": 7.0},
@@ -25,13 +25,13 @@ DEFAULT = {
     },
     "signals": {
         "orb":   {"enabled": True, "weight": 1.0, "range_min": 15, "window_min": 90,
-                  "buffer_atr": 0.1, "sl_atr": 1.2, "tp_r": 1.6},
+                  "buffer_atr": 0.1, "sl_atr": 1.5, "tp_r": 2.0},
         "vwap":  {"enabled": True, "weight": 1.0, "k_sd": 2.0, "sl_atr": 0.6, "tp_r": 1.4},
-        "sweep": {"enabled": True, "weight": 1.0, "buffer_atr": 0.1, "sl_atr": 0.4, "tp_r": 1.8},
+        "sweep": {"enabled": True, "weight": 1.0, "buffer_atr": 0.1, "sl_atr": 0.4, "tp_r": 1.4},
     },
     "arbiter": {"min_rr": 1.2, "min_score": 0.45, "bias_bonus": 0.1},
     "execution": {"max_slippage": 0.15, "retries": 1, "fill_timeout_ms": 500},
-    "position": {"be_R": 0.8, "partial_R": 1.0, "partial_frac": 0.5, "trail_atr": 1.0,
+    "position": {"be_R": 1.0, "partial_R": 1.0, "partial_frac": 0.5, "trail_atr": 1.0,
                  "time_stop_min": 10, "time_stop_min_R": 0.3},
     "supervisor": {"heartbeat_s": 3, "max_failures": 2, "failure_window_min": 10},
     "learning": {

@@ -77,6 +77,21 @@ After promotion, two monitors run:
 
 In live mode every tick is recorded to `runs/ticks/`. Once enough days exist, learning walks forward on **your broker's real data** instead of the simulator.
 
+## Backtest results (synthetic market)
+
+Defaults were tuned on 60 simulated days, checked on 60 more, then validated on two further sets of 60 days that were never used for tuning:
+
+| Config | Unseen days | Trades | Avg R/trade | Total R | Profit factor |
+|---|---|---|---|---|---|
+| original | set 1 | 209 | +0.13 | +26 | 1.30 |
+| **tuned** | set 1 | 189 | **+0.33** | **+62** | **1.94** |
+| original | set 2 | 220 | +0.17 | +38 | 1.44 |
+| **tuned** | set 2 | 198 | **+0.33** | **+64** | **1.96** |
+
+Changes: wider ORB stop (1.2 to 1.5 ATR), ORB target 1.6R to 2.0R, sweep target 1.8R to 1.4R, breakeven trigger 0.8R to 1.0R.
+
+**Caveat:** these numbers come from a market model written by the same authors as the strategies, so they show the plumbing and the parameters are coherent, not that gold will pay you. Real tick data (recorded in live/demo mode) is the only honest test.
+
 ## Before real money
 
 The simulator only proves the plumbing works; it does not prove an edge. Run demo for weeks, compare the journal with the backtest, then go live at 0.1× size. Use a VPS near your broker (< 5 ms) with XAUUSD spreads under 20¢. Set `XAU_ALERT_WEBHOOK` (Slack, Discord, ntfy…) so critical alerts reach your phone.
